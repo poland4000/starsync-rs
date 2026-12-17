@@ -33,6 +33,7 @@ name = "starsync-rs"
 path = "src/main.rs"
 
 [dependencies]
+tempfile = "3"
 rune.workspace = true
 rune-notify.workspace = true
 mpv-session = { path = "shared/mpv-session" }
@@ -46,7 +47,6 @@ tungstenite = { version = "0.30", default-features = false, features = ["handsha
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 which = "8.0.7"
 crc32fast = "1"
-tempfile = "3"
 # Local-library thumbnails: JPEG encode/readback of grabbed frames
 # only (Dart's mpv screenshot-jpeg path), and SHA1 cache keys
 # mirroring Dart thumbnails.dart's thumbnailKey.
