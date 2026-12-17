@@ -1372,17 +1372,8 @@ fn serve_spec(
                 },
             })
             .collect(),
-        // A pasted-link Jellyfin swap serves its link's bytes
-        // (Dart origin.link, session_media openJellyfin); a pick
-        // serves the resolved own stream, which this slice does
-        // not wire into a Start yet (see slice report).
-        MediaOrigin::Jellyfin { link, .. } => match link {
-            Some(url) => vec![ServeTrack {
-                kind: String::new(),
-                source: TrackSource::Bytes(std::sync::Arc::new(HttpRangeSource::new(url.clone(), Vec::new()))),
-            }],
-            None => Vec::new(),
-        },
+        // Pending fills the track after the own-account resolve.
+        MediaOrigin::Jellyfin { .. } => Vec::new(),
     };
     ServeSpec {
         host: host.to_owned(),

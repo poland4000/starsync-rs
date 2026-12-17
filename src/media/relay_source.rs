@@ -85,6 +85,12 @@ pub enum TrackSource {
     Pieces(Arc<super::pieces::PieceReader>),
 }
 
+impl From<Arc<dyn ByteSource>> for TrackSource {
+    fn from(source: Arc<dyn ByteSource>) -> Self {
+        Self::Bytes(source)
+    }
+}
+
 /// One track to serve: its kind (`""` for a single file held alone,
 /// `video`/`audio` in a tracks media) and where its bytes live.
 pub struct ServeTrack {
